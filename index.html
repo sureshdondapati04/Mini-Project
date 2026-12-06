@@ -1,0 +1,1178 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EVENTORA | College Event Portal</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #29245c;
+    --secondary: #6556c8;
+    --accent: #f5b942;
+    --light: #f5f6fc;
+    --dark: #171832;
+}
+
+body {
+    background: var(--light);
+    color: #292942;
+    line-height: 1.6;
+}
+
+/* NAVIGATION */
+
+header {
+    background: var(--dark);
+    color: white;
+    padding: 18px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    transition: .3s;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.nav-btn {
+    background: var(--accent);
+    color: var(--dark);
+    padding: 10px 20px;
+    border-radius: 5px;
+    font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+    min-height: 600px;
+    background:
+    linear-gradient(90deg, #171832ed, #29245cae),
+    url("https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=1600")
+    center/cover;
+    display: flex;
+    align-items: center;
+    padding: 80px 9%;
+    color: white;
+}
+
+.hero-content {
+    max-width: 750px;
+}
+
+.hero-label {
+    color: var(--accent);
+    letter-spacing: 4px;
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(42px, 6vw, 75px);
+    line-height: 1.12;
+    margin: 20px 0;
+}
+
+.hero h1 span {
+    color: var(--accent);
+}
+
+.hero p {
+    font-size: 18px;
+    color: #e0e0ed;
+    max-width: 600px;
+    margin-bottom: 35px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #171832;
+    text-decoration: none;
+    padding: 15px 30px;
+    border-radius: 5px;
+    font-weight: bold;
+    margin-right: 12px;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: white;
+    transform: translateY(-4px);
+}
+
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid white;
+}
+
+/* ANNOUNCEMENT */
+
+.announcement {
+    background: #fff0cb;
+    padding: 14px;
+    text-align: center;
+    color: #654500;
+    font-weight: bold;
+}
+
+/* STATISTICS */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 45px 8%;
+    background: white;
+    text-align: center;
+    gap: 25px;
+}
+
+.stat h2 {
+    color: var(--secondary);
+    font-size: 37px;
+}
+
+.stat p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* COMMON SECTION */
+
+section.content {
+    padding: 85px 8%;
+}
+
+.heading {
+    text-align: center;
+    margin-bottom: 45px;
+}
+
+.heading small {
+    color: var(--secondary);
+    font-weight: bold;
+    letter-spacing: 3px;
+}
+
+.heading h2 {
+    color: var(--primary);
+    font-size: 36px;
+    margin-top: 8px;
+}
+
+.heading p {
+    color: #777;
+    margin-top: 10px;
+}
+
+/* EVENT SEARCH DESIGN */
+
+.event-search {
+    background: white;
+    padding: 25px;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    border-radius: 10px;
+    box-shadow: 0 5px 25px #2221;
+    margin-bottom: 35px;
+}
+
+.event-search input,
+.event-search select {
+    flex: 1;
+    min-width: 160px;
+    padding: 14px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    background: white;
+}
+
+/* EVENT CARDS */
+
+.event-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.event-card {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px #2221;
+    transition: .4s;
+}
+
+.event-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 30px #29245c30;
+}
+
+.event-image {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+}
+
+.event-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.event-card:hover img {
+    transform: scale(1.1);
+}
+
+.event-date {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: var(--accent);
+    padding: 8px 13px;
+    border-radius: 5px;
+    font-weight: bold;
+    color: #292942;
+}
+
+.event-details {
+    padding: 23px;
+}
+
+.category-tag {
+    background: #ece9ff;
+    color: #5142a6;
+    display: inline-block;
+    padding: 5px 12px;
+    font-size: 12px;
+    border-radius: 20px;
+    font-weight: bold;
+}
+
+.event-details h3 {
+    color: var(--primary);
+    margin: 13px 0 8px;
+    font-size: 21px;
+}
+
+.event-details p {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 12px;
+}
+
+.event-meta {
+    border-top: 1px solid #eee;
+    padding-top: 14px;
+    font-size: 13px;
+    color: #666;
+}
+
+.event-link {
+    display: inline-block;
+    margin-top: 15px;
+    color: var(--secondary);
+    font-weight: bold;
+    text-decoration: none;
+}
+
+/* CATEGORIES */
+
+.category-section {
+    background: #eae9f8;
+}
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 20px;
+}
+
+.category-box {
+    background: white;
+    padding: 30px 15px;
+    text-align: center;
+    border-radius: 10px;
+    transition: .3s;
+    border-bottom: 4px solid transparent;
+}
+
+.category-box:hover {
+    border-bottom-color: var(--accent);
+    transform: translateY(-7px);
+}
+
+.category-box .symbol {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.category-box h3 {
+    color: var(--primary);
+    font-size: 16px;
+}
+
+/* FEATURED BANNER */
+
+.feature {
+    background:
+    linear-gradient(90deg, #29245ceF, #6556c8bb),
+    url("https://images.unsplash.com/photo-1470229722913-7c0e2dbbafd3?w=1500")
+    center/cover;
+    padding: 85px 8%;
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.feature h2 {
+    font-size: 38px;
+    margin: 12px 0;
+}
+
+.feature p {
+    color: #eee;
+}
+
+/* SCHEDULE */
+
+.schedule {
+    max-width: 850px;
+    margin: auto;
+}
+
+.schedule-item {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 25px;
+    padding: 25px;
+    margin-bottom: 18px;
+    background: white;
+    border-left: 5px solid var(--secondary);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px #0001;
+}
+
+.schedule-time {
+    color: var(--secondary);
+    font-weight: bold;
+}
+
+.schedule-item h3 {
+    color: var(--primary);
+}
+
+.schedule-item p {
+    color: #777;
+    font-size: 14px;
+}
+
+/* ORGANIZERS */
+
+.organizer-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.organizer {
+    text-align: center;
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px #0001;
+}
+
+.organizer img {
+    width: 115px;
+    height: 115px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 5px solid #e6e2ff;
+}
+
+.organizer h3 {
+    color: var(--primary);
+    margin-top: 15px;
+}
+
+.organizer p {
+    color: #888;
+    font-size: 14px;
+}
+
+/* REGISTRATION */
+
+.registration {
+    background: #eae9f8;
+}
+
+.form-box {
+    background: white;
+    max-width: 800px;
+    padding: 40px;
+    margin: auto;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px #0001;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: bold;
+    font-size: 14px;
+    margin-bottom: 7px;
+    color: var(--primary);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--secondary);
+    box-shadow: 0 0 5px #6556c855;
+}
+
+.full {
+    grid-column: 1 / -1;
+}
+
+.submit-btn {
+    width: 100%;
+    background: var(--secondary);
+    color: white;
+    padding: 15px;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* TESTIMONIALS */
+
+.testimonial-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.review {
+    background: white;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 4px 18px #0001;
+}
+
+.stars {
+    color: #f3ad2e;
+    margin-bottom: 15px;
+}
+
+.review p {
+    color: #666;
+    font-style: italic;
+}
+
+.review h4 {
+    color: var(--primary);
+    margin-top: 18px;
+}
+
+/* SPONSORS */
+
+.sponsors {
+    background: white;
+    padding: 45px 8%;
+    text-align: center;
+}
+
+.sponsor-list {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin-top: 25px;
+}
+
+.sponsor-list h3 {
+    color: #777;
+    font-size: 22px;
+}
+
+/* FOOTER */
+
+footer {
+    background: var(--dark);
+    color: white;
+    padding: 60px 8% 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr 1fr;
+    gap: 35px;
+}
+
+footer h3 {
+    color: var(--accent);
+    margin-bottom: 18px;
+}
+
+footer p, footer a {
+    color: #c8c8d5;
+    text-decoration: none;
+    display: block;
+    margin-bottom: 10px;
+    font-size: 14px;
+}
+
+footer a:hover {
+    color: var(--accent);
+}
+
+.copyright {
+    text-align: center;
+    border-top: 1px solid #ffffff25;
+    padding-top: 22px;
+    margin-top: 40px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 1000px) {
+    .event-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media(max-width: 700px) {
+    header {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 14px;
+    }
+
+    .hero {
+        min-height: 480px;
+    }
+
+    .statistics {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .event-grid,
+    .organizer-grid,
+    .testimonial-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .feature {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .schedule-item {
+        grid-template-columns: 1fr;
+        gap: 5px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .full {
+        grid-column: auto;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media(max-width: 400px) {
+    .category-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 38px;
+    }
+
+    .form-box {
+        padding: 20px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<header>
+    <div class="logo">EVENT<span>ORA.</span></div>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#events">Events</a>
+        <a href="#categories">Categories</a>
+        <a href="#schedule">Schedule</a>
+        <a href="#team">Team</a>
+        <a href="#register" class="nav-btn">Register</a>
+    </nav>
+</header>
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <div class="hero-label">THE BIGGEST COLLEGE FEST 2026</div>
+
+        <h1>Where Talent Meets <span>Opportunity.</span></h1>
+
+        <p>
+            Experience innovation, creativity, technology and culture
+            at one of the most exciting college festivals.
+            Discover events, connect with people and create memories.
+        </p>
+
+        <a href="#events" class="btn">Explore Events</a>
+        <a href="#register" class="btn btn-outline">Join the Fest</a>
+    </div>
+</section>
+
+<!-- ANNOUNCEMENT -->
+
+<div class="announcement">
+    ✨ Registrations are open! Explore events and participate in College Fest 2026.
+</div>
+
+<!-- STATISTICS -->
+
+<section class="statistics">
+    <div class="stat">
+        <h2>30+</h2>
+        <p>Exciting Events</p>
+    </div>
+
+    <div class="stat">
+        <h2>2000+</h2>
+        <p>Participants</p>
+    </div>
+
+    <div class="stat">
+        <h2>25+</h2>
+        <p>Partner Colleges</p>
+    </div>
+
+    <div class="stat">
+        <h2>50+</h2>
+        <p>Organizers</p>
+    </div>
+</section>
+
+<!-- EVENTS -->
+
+<section class="content" id="events">
+
+    <div class="heading">
+        <small>DISCOVER & PARTICIPATE</small>
+        <h2>Featured Events</h2>
+        <p>Find exciting opportunities and showcase your skills.</p>
+    </div>
+
+    <div class="event-search">
+        <input type="search" placeholder="Search for an event...">
+
+        <select>
+            <option>All Categories</option>
+            <option>Technical</option>
+            <option>Cultural</option>
+            <option>Sports</option>
+        </select>
+
+        <select>
+            <option>All Dates</option>
+            <option>December 15</option>
+            <option>December 16</option>
+            <option>December 17</option>
+        </select>
+    </div>
+
+    <div class="event-grid">
+
+        <article class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=700">
+                <div class="event-date">15 DEC</div>
+            </div>
+            <div class="event-details">
+                <span class="category-tag">TECHNICAL</span>
+                <h3>Tech Innovation Summit</h3>
+                <p>Explore AI, robotics, coding and future technologies.</p>
+                <div class="event-meta">10:00 AM | Main Auditorium</div>
+                <a href="#register" class="event-link">View Details →</a>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1506157786151-b8491531f063?w=700">
+                <div class="event-date">15 DEC</div>
+            </div>
+            <div class="event-details">
+                <span class="category-tag">CULTURAL</span>
+                <h3>Music Fiesta</h3>
+                <p>Celebrate music with live performances and competitions.</p>
+                <div class="event-meta">04:00 PM | Open Stage</div>
+                <a href="#register" class="event-link">View Details →</a>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1527529482837-4698179dc6ce?w=700">
+                <div class="event-date">16 DEC</div>
+            </div>
+            <div class="event-details">
+                <span class="category-tag">CULTURAL</span>
+                <h3>Dance Championship</h3>
+                <p>Show your talent through exciting dance performances.</p>
+                <div class="event-meta">02:00 PM | Cultural Hall</div>
+                <a href="#register" class="event-link">View Details →</a>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1517457373958-b7bdd4587205?w=700">
+                <div class="event-date">16 DEC</div>
+            </div>
+            <div class="event-details">
+                <span class="category-tag">SPORTS</span>
+                <h3>Sports Championship</h3>
+                <p>Compete in exciting games and team challenges.</p>
+                <div class="event-meta">09:00 AM | Sports Ground</div>
+                <a href="#register" class="event-link">View Details →</a>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?w=700">
+                <div class="event-date">17 DEC</div>
+            </div>
+            <div class="event-details">
+                <span class="category-tag">BUSINESS</span>
+                <h3>Business Challenge</h3>
+                <p>Test your management and entrepreneurial skills.</p>
+                <div class="event-meta">11:00 AM | Seminar Hall</div>
+                <a href="#register" class="event-link">View Details →</a>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <div class="event-image">
+                <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=700">
+                <div class="event-date">17 DEC</div>
+            </div>
+            <div class="event-details">
+                <span class="category-tag">WORKSHOP</span>
+                <h3>AI & ML Workshop</h3>
+                <p>Learn about artificial intelligence and machine learning.</p>
+                <div class="event-meta">01:00 PM | Computer Lab</div>
+                <a href="#register" class="event-link">View Details →</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<!-- CATEGORIES -->
+
+<section class="content category-section" id="categories">
+
+    <div class="heading">
+        <small>EXPLORE YOUR INTERESTS</small>
+        <h2>Event Categories</h2>
+        <p>Something exciting for everyone.</p>
+    </div>
+
+    <div class="category-grid">
+        <div class="category-box">
+            <div class="symbol">💻</div>
+            <h3>Technical Events</h3>
+        </div>
+
+        <div class="category-box">
+            <div class="symbol">🎭</div>
+            <h3>Cultural Events</h3>
+        </div>
+
+        <div class="category-box">
+            <div class="symbol">🏆</div>
+            <h3>Sports Events</h3>
+        </div>
+
+        <div class="category-box">
+            <div class="symbol">🎤</div>
+            <h3>Music & Arts</h3>
+        </div>
+
+        <div class="category-box">
+            <div class="symbol">🚀</div>
+            <h3>Workshops</h3>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURE -->
+
+<section class="feature">
+    <div>
+        <small>BE PART OF SOMETHING BIG</small>
+        <h2>Unleash Your Potential!</h2>
+        <p>Join the celebration of creativity, innovation and talent.</p>
+    </div>
+
+    <a href="#register" class="btn">Register Today →</a>
+</section>
+
+<!-- SCHEDULE -->
+
+<section class="content" id="schedule">
+
+    <div class="heading">
+        <small>PLAN YOUR EXPERIENCE</small>
+        <h2>Event Schedule</h2>
+        <p>Explore the three-day festival timetable.</p>
+    </div>
+
+    <div class="schedule">
+
+        <div class="schedule-item">
+            <div class="schedule-time">09:00 AM</div>
+            <div>
+                <h3>Opening Ceremony</h3>
+                <p>Inauguration and welcome address.</p>
+            </div>
+        </div>
+
+        <div class="schedule-item">
+            <div class="schedule-time">10:00 AM</div>
+            <div>
+                <h3>Technical Competitions</h3>
+                <p>Project expo, coding and technical quiz.</p>
+            </div>
+        </div>
+
+        <div class="schedule-item">
+            <div class="schedule-time">01:00 PM</div>
+            <div>
+                <h3>Expert Workshops</h3>
+                <p>Interactive learning sessions with mentors.</p>
+            </div>
+        </div>
+
+        <div class="schedule-item">
+            <div class="schedule-time">04:00 PM</div>
+            <div>
+                <h3>Cultural Performances</h3>
+                <p>Music, dance and entertainment.</p>
+            </div>
+        </div>
+
+        <div class="schedule-item">
+            <div class="schedule-time">06:00 PM</div>
+            <div>
+                <h3>Prize Distribution</h3>
+                <p>Recognizing winners and outstanding performances.</p>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- ORGANIZERS -->
+
+<section class="content category-section" id="team">
+
+    <div class="heading">
+        <small>THE PEOPLE BEHIND THE FEST</small>
+        <h2>Meet Our Organizers</h2>
+        <p>Dedicated team making every event successful.</p>
+    </div>
+
+    <div class="organizer-grid">
+
+        <div class="organizer">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=300">
+            <h3>Event Coordinator</h3>
+            <p>Overall Event Management</p>
+        </div>
+
+        <div class="organizer">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=300">
+            <h3>Creative Head</h3>
+            <p>Design & Cultural Activities</p>
+        </div>
+
+        <div class="organizer">
+            <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=300">
+            <h3>Technical Head</h3>
+            <p>Technical Events & Workshops</p>
+        </div>
+
+    </div>
+</section>
+
+<!-- REGISTRATION -->
+
+<section class="content registration" id="register">
+
+    <div class="heading">
+        <small>JOIN THE CELEBRATION</small>
+        <h2>Student Registration</h2>
+        <p>Complete the form to participate in the festival.</p>
+    </div>
+
+    <div class="form-box">
+
+        <form action="#" method="post">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter your name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="Enter your email" required>
+                </div>
+
+                <div class="form-group">
+                    <label>College Name</label>
+                    <input type="text" placeholder="Enter college name" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Department</label>
+                    <select required>
+                        <option value="">Select Department</option>
+                        <option>CSE</option>
+                        <option>AI & ML</option>
+                        <option>ECE</option>
+                        <option>EEE</option>
+                        <option>Mechanical</option>
+                        <option>Civil</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="tel" placeholder="Enter phone number" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Choose Event</label>
+                    <select required>
+                        <option value="">Select an Event</option>
+                        <option>Tech Innovation Summit</option>
+                        <option>Music Fiesta</option>
+                        <option>Dance Championship</option>
+                        <option>Sports Championship</option>
+                        <option>Business Challenge</option>
+                        <option>AI & ML Workshop</option>
+                    </select>
+                </div>
+
+                <div class="form-group full">
+                    <label>Additional Information</label>
+                    <textarea rows="4" placeholder="Write your message..."></textarea>
+                </div>
+
+                <div class="form-group full">
+                    <button class="submit-btn" type="submit">
+                        Submit Registration
+                    </button>
+                </div>
+
+            </div>
+
+        </form>
+    </div>
+</section>
+
+<!-- TESTIMONIALS -->
+
+<section class="content">
+
+    <div class="heading">
+        <small>STUDENT EXPERIENCES</small>
+        <h2>What Participants Say</h2>
+    </div>
+
+    <div class="testimonial-grid">
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"An amazing platform to showcase our technical skills and creativity."</p>
+            <h4>Student Participant</h4>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"The cultural events and workshops made the festival memorable."</p>
+            <h4>Event Participant</h4>
+        </div>
+
+        <div class="review">
+            <div class="stars">★★★★★</div>
+            <p>"A wonderful opportunity to connect with students from different colleges."</p>
+            <h4>College Student</h4>
+        </div>
+
+    </div>
+</section>
+
+<!-- SPONSORS -->
+
+<section class="sponsors">
+    <div class="heading">
+        <small>OUR PARTNERS</small>
+        <h2>Event Sponsors</h2>
+    </div>
+
+    <div class="sponsor-list">
+        <h3>TECHNOVA</h3>
+        <h3>INNOVATE</h3>
+        <h3>EDUTECH</h3>
+        <h3>NEXGEN</h3>
+        <h3>CREATIVE HUB</h3>
+    </div>
+</section>
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+    <div class="footer-grid">
+
+        <div>
+            <h3>EVENTORA.</h3>
+            <p>
+                A college event management portal dedicated
+                to connecting students, celebrating talent
+                and creating unforgettable experiences.
+            </p>
+        </div>
+
+        <div>
+            <h3>Quick Links</h3>
+            <a href="#home">Home</a>
+            <a href="#events">Events</a>
+            <a href="#categories">Categories</a>
+            <a href="#schedule">Schedule</a>
+        </div>
+
+        <div>
+            <h3>Useful Links</h3>
+            <a href="#register">Registration</a>
+            <a href="#team">Our Team</a>
+            <a href="#contact">Contact</a>
+        </div>
+
+        <div>
+            <h3>Contact Us</h3>
+            <p>Email: events@college.edu</p>
+            <p>Phone: +91 98765 43210</p>
+            <p>Location: College Campus</p>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        <p>© 2026 EVENTORA. All Rights Reserved.</p>
+        <p>Designed with HTML & CSS</p>
+    </div>
+
+</footer>
+
+</body>
+</html>
